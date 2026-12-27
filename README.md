@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/DanielAlves230/agenda-barbearia/actions/workflows/ci.yml/badge.svg)](https://github.com/DanielAlves230/agenda-barbearia/actions/workflows/ci.yml)
 
-Regras de uma agenda de barbearia em TypeScript: agendar, cancelar e listar horários livres, sem deixar dois clientes no mesmo horário nem passar do fechamento.
+Regras de uma agenda de barbearia em TypeScript: agendar, remarcar, cancelar e listar horários livres, sem deixar dois clientes no mesmo horário nem passar do fechamento.
 
 Projeto da Semana 8 (Verificadores) da Especialização em IA da Programadores do Amanhã.
 
@@ -33,7 +33,7 @@ O [CI](.github/workflows/ci.yml) roda os quatro, mais o `npm audit`, em todo pus
 
 - `src/agenda.ts`: as regras
 - `src/index.ts`: o exemplo do `npm start`
-- `docs/cenarios.feature`: os três cenários BDD
+- `docs/cenarios.feature`: os cenários BDD
 - `tests/cenarios.test.ts`: um teste por cenário
 - `tests/agenda.test.ts`: os demais casos
 
