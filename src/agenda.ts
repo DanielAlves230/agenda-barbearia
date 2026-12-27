@@ -42,7 +42,7 @@ export function agendar(
   if (!cabeNoExpediente(expediente, novo.inicio, novo.duracao)) {
     throw new Error("O atendimento não cabe no expediente.");
   }
-  if (temConflito(agenda, novo.inicio, novo.duracao)) {
+  if (agenda.some((a) => a.inicio === novo.inicio)) {
     throw new Error("Já existe um cliente nesse horário.");
   }
   return [...agenda, novo].sort((a, b) => a.inicio - b.inicio);
