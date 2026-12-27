@@ -36,3 +36,13 @@ O [CI](.github/workflows/ci.yml) roda os quatro, mais o `npm audit`, em todo pus
 - `docs/cenarios.feature`: os três cenários BDD
 - `tests/cenarios.test.ts`: um teste por cenário
 - `tests/agenda.test.ts`: os demais casos
+
+## Revisão com agente
+
+O agente [`revisor`](.agents/agents/revisor.md) lê uma PR e aponta o que o CI não vê, seguindo a skill [`revisao-agenda`](.agents/skills/revisao-agenda/SKILL.md). Ele não tem as ferramentas de editar arquivos.
+
+```bash
+npm run agents:sync
+```
+
+Depois, no Claude Code: `@agent-revisor revise a PR #<número>; leia o diff com gh pr diff <número>`.
