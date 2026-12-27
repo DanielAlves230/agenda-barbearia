@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { agendar, cancelar, horariosLivres, paraHorario, paraMinutos } from "../src/agenda.ts";
+import { agendar, cancelar, horariosLivres, paraHorario, paraMinutos, remarcar } from "../src/agenda.ts";
 
 const expediente = { abre: paraMinutos("09:00"), fecha: paraMinutos("11:00") };
 
@@ -36,4 +36,14 @@ test("lista só os horários em que o serviço inteiro cabe", () => {
 
 test("avisa ao cancelar um horário vazio", () => {
   assert.throws(() => cancelar([], 600), /Não há agendamento/);
+});
+
+test("avisa ao remarcar um horário vazio", () => {
+  assert.throws(() => remarcar([], expediente, 600, 630), /Não há agendamento/);
+});
+
+test("recusa remarcar para um horário que passa do fechamento", () => {
+  const agenda = agendar([], expediente, { cliente: "Bruno", inicio: 570, duracao: 30 });
+
+  assert.throws(() => remarcar(agenda, expediente, 570, 645), /não cabe no expediente/);
 });

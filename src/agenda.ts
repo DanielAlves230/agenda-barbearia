@@ -56,6 +56,19 @@ export function cancelar(agenda: readonly Agendamento[], inicio: number): Agenda
   return restante;
 }
 
+export function remarcar(
+  agenda: readonly Agendamento[],
+  expediente: Expediente,
+  inicioAtual: number,
+  novoInicio: number,
+): Agendamento[] {
+  const atual = agenda.find((a) => a.inicio === inicioAtual);
+  if (!atual) {
+    throw new Error("Não há agendamento nesse horário.");
+  }
+  return agendar(cancelar(agenda, inicioAtual), expediente, { ...atual, inicio: novoInicio });
+}
+
 export function horariosLivres(
   agenda: readonly Agendamento[],
   expediente: Expediente,

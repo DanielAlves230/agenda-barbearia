@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Agenda de barbearia em TypeScript: agendar, cancelar e listar horários livres.
+Agenda de barbearia em TypeScript: agendar, remarcar, cancelar e listar horários livres.
 
 ## Comandos
 
